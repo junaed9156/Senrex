@@ -105,13 +105,13 @@ TOTAL = sum(COUNTS.values())
 # Closely spaced silhouettes give the original mark a visible edge as it turns.
 LOGO_EDGES = ''.join(f'<i style="--depth:{z}px"></i>' for z in range(-3, 4))
 
-def head(title_en, page, desc='Senrex lithium battery factory: portable power stations, 48V/60V/72V lithium battery packs, solar storage systems, inverters and remote controls. Wholesale and export.'):
+def head(title_en, page, desc='Senrex energy storage and CHUNGLAP remote control factory: portable power stations, 48V/60V/72V lithium battery packs, solar storage systems, inverters, and AC and TV remote controls for all major brands. Wholesale and export.'):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title_en)} | Senrex 赛恩力</title>
+<title>{e(title_en) + ' | ' if title_en else ''}Senrex 赛恩力 · Energy Storage &amp; Remote Controls 储能电源与遥控器</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" href="assets/img/logo_mark.png">
 <link rel="stylesheet" href="assets/css/style.css?v={VER}">
@@ -308,7 +308,7 @@ def page_news():
 def page_home():
     cats = ''.join(f'''<a class="cat cat-{k}" href="products.html#{k}"><div class="pic"><img src="{thumb(img(im), 640)}" alt="{e(en)}" loading="lazy"></div>
 <div class="txt"><h3>{t(en, zh)}</h3><p>{t(den, dzh)}</p><span class="n">{COUNTS[k]} {t('models','个型号')} →</span></div></a>''' for k, en, zh, den, dzh, im in CATS)
-    return head('Lithium Battery Factory', 'home') + f'''
+    return head('', 'home') + f'''
 <div class="hero-slider" data-slider>
 <section class="hero alpine slide is-active" aria-roledescription="slide" aria-label="1 / 2">
   <picture class="alpine-scene">
