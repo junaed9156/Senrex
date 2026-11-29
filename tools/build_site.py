@@ -309,19 +309,39 @@ def page_home():
     cats = ''.join(f'''<a class="cat cat-{k}" href="products.html#{k}"><div class="pic"><img src="{thumb(img(im), 640)}" alt="{e(en)}" loading="lazy"></div>
 <div class="txt"><h3>{t(en, zh)}</h3><p>{t(den, dzh)}</p><span class="n">{COUNTS[k]} {t('models','个型号')} →</span></div></a>''' for k, en, zh, den, dzh, im in CATS)
     return head('Lithium Battery Factory', 'home') + f'''
-<section class="hero alpine">
+<div class="hero-slider" data-slider>
+<section class="hero alpine slide is-active" aria-roledescription="slide" aria-label="1 / 2">
   <picture class="alpine-scene">
-    <img src="{img('assets/img/showcase/alpine-r2-1536.webp')}" {'' if IMAGES.get('assets/img/showcase/alpine-r2-1536.webp') else 'srcset="assets/img/showcase/alpine-r2-900.webp 900w, assets/img/showcase/alpine-r2-1536.webp 1536w"'} sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="">
+    <img src="{img('assets/img/showcase/alpine-1536.webp')}" {'' if IMAGES.get('assets/img/showcase/alpine-1536.webp') else 'srcset="assets/img/showcase/alpine-900.webp 900w, assets/img/showcase/alpine-1536.webp 1536w"'} sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="">
   </picture>
   <div class="wrap"><div class="hero-copy">
-  <span class="tag">{t('Energy storage &amp; remote control factory','储能电池 · 遥控器 源头工厂')}</span>
+  <span class="tag">{t('Energy storage power supply','储能电源')}</span>
   <h1>{t('Power for<br>every <em>journey.</em>','澎湃动力<br><em>随行致远。</em>')}</h1>
-  <p>{t('Portable power stations, lithium battery packs, solar storage systems and replacement remote controls for all major brands. Factory-direct from Tianchang, China.','便携式储能电源、动力锂电池、光储系统，以及各大品牌替换遥控器。安徽天长，厂家直供。')}</p>
+  <p>{t('Portable power stations, lithium battery packs and solar storage systems. Factory-direct from Tianchang, China.','便携式储能电源、动力锂电池与光储系统。安徽天长，厂家直供。')}</p>
   <div class="cta">
-    <a class="btn btn-green" href="products.html">{t('View products','浏览产品')}</a>
+    <a class="btn btn-green" href="products.html#power">{t('View energy products','浏览储能产品')}</a>
     <a class="btn btn-line" href="{wa('Hello Senrex, I would like a quotation.')}" target="_blank" rel="noopener">{WA_SVG.replace('<svg','<svg width="18" height="18" fill="currentColor"')} WhatsApp</a>
   </div>
 </div></div></section>
+<section class="hero alpine slide" aria-roledescription="slide" aria-label="2 / 2" aria-hidden="true">
+  <picture class="alpine-scene">
+    <img src="{img('assets/img/showcase/remote-hero-1536.webp')}" {'' if IMAGES.get('assets/img/showcase/remote-hero-1536.webp') else 'srcset="assets/img/showcase/remote-hero-900.webp 900w, assets/img/showcase/remote-hero-1536.webp 1536w"'} sizes="100vw" width="1536" height="1024" loading="lazy" alt="CHUNGLAP remote controls">
+  </picture>
+  <div class="wrap"><div class="hero-copy">
+  <span class="tag">{t('CHUNGLAP remote controls','CHUNGLAP 遥控器')}</span>
+  <h2 class="h1">{t('One remote,<br>every <em>brand.</em>','一个遥控器<br><em>适配万家。</em>')}</h2>
+  <p>{t('Replacement air-conditioner and TV remote controls for all major brands. Hundreds of models in stock for wholesale and OEM orders.','各大品牌空调、电视替换遥控器，数百款型号现货供应，支持批发与 OEM 定制。')}</p>
+  <div class="cta">
+    <a class="btn btn-green" href="products.html#remote">{t('View remote controls','浏览遥控器')}</a>
+    <a class="btn btn-line" href="{wa_remote('Hello CHUNGLAP, I would like a quotation for remote controls.')}" target="_blank" rel="noopener">{WA_SVG.replace('<svg','<svg width="18" height="18" fill="currentColor"')} WhatsApp</a>
+  </div>
+</div></div></section>
+<div class="hero-nav">
+  <button class="hero-arrow prev" type="button" aria-label="Previous slide">‹</button>
+  <div class="hero-dots"><button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button></div>
+  <button class="hero-arrow next" type="button" aria-label="Next slide">›</button>
+</div>
+</div>
 <div class="stats"><div class="wrap">
   <div class="stat"><b>{TOTAL}</b><span>{t('product models','个产品型号')}</span></div>
   <div class="stat"><b>4</b><span>{t('product lines','大产品线')}</span></div>
@@ -498,6 +518,6 @@ json.dump([{'key': k, 'en': v['en'], 'zh': v['zh']} for k, v in CATALOG.items()]
 json.dump({'company': CO_DEFAULT, 'images': sorted(set(
     [c[5] for c in CATS] + [f'assets/img/solar/{k}.jpg' for k in SERIES] + [f'assets/img/certs/cert{i}.jpg' for i in range(1, 6)] +
     ['assets/img/logo_mark.png', 'assets/img/logo.png', 'assets/img/qr_wechat.png', 'assets/img/qr_whatsapp.png',
-     'assets/img/solar/hero_gsl.jpg', 'assets/img/showcase/alpine-r2-1536.webp', 'assets/img/team/jack-liu.webp', 'assets/img/team/jason-liu.webp']))},
+     'assets/img/solar/hero_gsl.jpg', 'assets/img/showcase/alpine-1536.webp', 'assets/img/showcase/remote-hero-1536.webp', 'assets/img/team/jack-liu.webp', 'assets/img/team/jason-liu.webp']))},
     open(os.path.join(ROOT, 'data', 'site_defaults.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('built', TOTAL, 'models')

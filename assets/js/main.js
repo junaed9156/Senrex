@@ -246,3 +246,32 @@
     document.querySelectorAll('.group[id]').forEach(function (g) { io.observe(g); });
   }
 })();
+
+/* Home hero slider: crossfade, auto-advance, arrows, dots, swipe */
+(function () {
+  var root = document.querySelector('[data-slider]'); if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
+  var dots = Array.prototype.slice.call(root.querySelectorAll('.hero-dots button'));
+  var i = 0, timer = null, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    var im = slides[i].querySelector('img[loading=lazy]'); if (im) im.loading = 'eager';
+  }
+  function start() { if (reduce) return; stop(); timer = setInterval(function () { show(i + 1); }, 6000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  root.querySelector('.prev').addEventListener('click', function () { show(i - 1); start(); });
+  root.querySelector('.next').addEventListener('click', function () { show(i + 1); start(); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', start);
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); start(); }
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  setTimeout(function () { var im = slides[1] && slides[1].querySelector('img'); if (im) im.loading = 'eager'; }, 1500);
+  start();
+})();
