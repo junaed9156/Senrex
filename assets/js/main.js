@@ -259,7 +259,7 @@
     dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
     var im = slides[i].querySelector('img[loading=lazy]'); if (im) im.loading = 'eager';
   }
-  function start() { if (reduce) return; stop(); timer = setInterval(function () { show(i + 1); }, 6000); }
+  function start() { if (reduce) return; stop(); timer = setInterval(function () { show(i + 1); }, 2000); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
   root.querySelector('.prev').addEventListener('click', function () { show(i - 1); start(); });
   root.querySelector('.next').addEventListener('click', function () { show(i + 1); start(); });
