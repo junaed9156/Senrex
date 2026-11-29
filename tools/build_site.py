@@ -311,7 +311,7 @@ def page_home():
     return head('Lithium Battery Factory', 'home') + f'''
 <section class="hero alpine">
   <picture class="alpine-scene">
-    <img src="{img('assets/img/showcase/alpine-1536.webp')}" {'' if IMAGES.get('assets/img/showcase/alpine-1536.webp') else 'srcset="assets/img/showcase/alpine-900.webp 900w, assets/img/showcase/alpine-1536.webp 1536w"'} sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="">
+    <img src="{img('assets/img/showcase/alpine-r2-1536.webp')}" {'' if IMAGES.get('assets/img/showcase/alpine-r2-1536.webp') else 'srcset="assets/img/showcase/alpine-r2-900.webp 900w, assets/img/showcase/alpine-r2-1536.webp 1536w"'} sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="">
   </picture>
   <div class="wrap"><div class="hero-copy">
   <span class="tag">{t('Energy storage &amp; remote control factory','储能电池 · 遥控器 源头工厂')}</span>
@@ -498,6 +498,6 @@ json.dump([{'key': k, 'en': v['en'], 'zh': v['zh']} for k, v in CATALOG.items()]
 json.dump({'company': CO_DEFAULT, 'images': sorted(set(
     [c[5] for c in CATS] + [f'assets/img/solar/{k}.jpg' for k in SERIES] + [f'assets/img/certs/cert{i}.jpg' for i in range(1, 6)] +
     ['assets/img/logo_mark.png', 'assets/img/logo.png', 'assets/img/qr_wechat.png', 'assets/img/qr_whatsapp.png',
-     'assets/img/solar/hero_gsl.jpg', 'assets/img/showcase/alpine-1536.webp', 'assets/img/team/jack-liu.webp', 'assets/img/team/jason-liu.webp']))},
+     'assets/img/solar/hero_gsl.jpg', 'assets/img/showcase/alpine-r2-1536.webp', 'assets/img/team/jack-liu.webp', 'assets/img/team/jason-liu.webp']))},
     open(os.path.join(ROOT, 'data', 'site_defaults.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('built', TOTAL, 'models')
