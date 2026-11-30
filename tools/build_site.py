@@ -105,21 +105,6 @@ TOTAL = sum(COUNTS.values())
 # Closely spaced silhouettes give the original mark a visible edge as it turns.
 LOGO_EDGES = ''.join(f'<i style="--depth:{z}px"></i>' for z in range(-3, 4))
 
-# Domains this build is licensed for. The site shows a licence notice on any other host,
-# so serving it from an extra domain needs the developer to add that domain here.
-LICENSED_HOSTS = ['senrex.cc']
-DEV_HOSTS = ['localhost', '127.0.0.1', '']  # local preview and opening the files directly
-DOMAIN_GUARD = ('<script>(function(){var h=location.hostname.toLowerCase().replace(/^www\\./,"");'
-    'var ok=' + __import__('json').dumps(LICENSED_HOSTS + DEV_HOSTS) + ';'
-    'if(ok.indexOf(h)>-1)return;var d=document.documentElement;d.style.visibility="hidden";'
-    'document.addEventListener("DOMContentLoaded",function(){document.title="Senrex";'
-    'document.body.innerHTML=\'<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;'
-    'padding:24px;font-family:sans-serif;text-align:center;color:#0d2f6e;background:#f4f6fa"><div>'
-    '<h1 style="font-size:22px;margin:0 0 10px">This website is licensed for senrex.cc</h1>'
-    '<p style="margin:0 0 6px">本网站仅授权在 senrex.cc 使用。</p>'
-    '<p style="margin:0"><a href="https://senrex.cc" style="color:#5aa22d">senrex.cc</a></p></div></div>\';'
-    'd.style.visibility="";});})();</script>')
-
 def head(title_en, page, desc='Senrex energy storage and CHUNGLAP remote control factory: portable power stations, 48V/60V/72V lithium battery packs, solar storage systems, inverters, and AC and TV remote controls for all major brands. Wholesale and export.'):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -131,7 +116,6 @@ def head(title_en, page, desc='Senrex energy storage and CHUNGLAP remote control
 <link rel="icon" href="assets/img/logo_mark.png">
 <link rel="stylesheet" href="assets/css/style.css?v={VER}">
 <link rel="stylesheet" href="assets/css/alpine.css?v={VER}">
-{DOMAIN_GUARD}
 <script>try{{var l=localStorage.getItem('senrex-lang');if(!l){{l=(navigator.language||'').toLowerCase().indexOf('zh')===0?'zh-CN':'en'}}document.documentElement.lang=l}}catch(e){{}}</script>
 </head>
 <body data-page="{page}">
